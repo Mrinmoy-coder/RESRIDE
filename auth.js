@@ -12,6 +12,6 @@
  $("auth-reset").addEventListener("click",()=>{if(!$("auth-email").reportValidity())return;run(async({auth,sdk})=>{await sdk.sendPasswordResetEmail(auth,$("auth-email").value.trim());feedback("If eligible, a password-reset email will be sent.")})});
  $("auth-google").addEventListener("click",()=>run(async({auth,sdk})=>{await sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider());feedback("Signed in with Google.")}));
  $("auth-logout").addEventListener("click",()=>run(async({auth,sdk})=>{await sdk.signOut(auth);feedback("Signed out.")}));
- window.ResrideAuth={getToken:async()=>{const {auth}=await init();await auth.authStateReady();return auth.currentUser?auth.currentUser.getIdToken():null}};
+ window.ResrideAuth={getSession:async()=>{const {auth}=await init();await auth.authStateReady();return auth.currentUser?{app:auth.app,uid:auth.currentUser.uid}:null},getToken:async()=>{const {auth}=await init();await auth.authStateReady();return auth.currentUser?auth.currentUser.getIdToken():null}};
  init().catch(()=>feedback("Firebase unavailable. Guest demo remains available."));
 })();

@@ -1,0 +1,27 @@
+// MERGE inside the existing match /databases/{database}/documents block.
+// Do NOT replace existing rules. Broad recursive allows can override narrow
+// matches; test authenticated owner, unrelated user and unauthenticated access.
+// Only after owner verifies the merged rules set RESRIDE_CLOUD_SYNC_ENABLED=1 in Vercel.
+match /resrideV7Private/{uid} {
+  function owner() { return request.auth != null && request.auth.uid == uid; }
+  function valid() {
+    let d = request.resource.data;
+    return d.keys().hasOnly(['latest','preferences','updatedAt'])
+      && d.keys().hasAll(['latest','preferences','updatedAt'])
+      && d.updatedAt == request.time
+      && d.latest is map && d.latest.keys().hasOnly(['status','fare','when'])
+      && d.latest.keys().hasAll(['status','fare','when'])
+      && d.latest.status in ['Completed','Cancelled']
+      && d.latest.fare is int && d.latest.fare >= 0 && d.latest.fare <= 10000
+      && d.latest.when is string && d.latest.when.size() <= 40
+      && d.preferences is map
+      && d.preferences.keys().hasOnly(['rideType','seats','accessible'])
+      && d.preferences.keys().hasAll(['rideType','seats','accessible'])
+      && d.preferences.rideType in ['standard','priority','family']
+      && d.preferences.seats is int && d.preferences.seats >= 1 && d.preferences.seats <= 5
+      && d.preferences.accessible is bool;
+  }
+  allow get, delete: if owner();
+  allow create, update: if owner() && valid();
+  allow list: if false;
+}

@@ -1,6 +1,6 @@
 {
-  "name": "resride-v6",
-  "version": "6.0.0",
+  "name": "resride-v7",
+  "version": "7.0.0",
   "private": true,
   "engines": {
     "node": ">=20"
@@ -9,6 +9,6 @@
     "firebase-admin": "^13.0.0"
   },
   "scripts": {
-    "test": "cd v6 && node tests/smoke.cjs && node tests/payment.cjs && node tests/pwa.cjs"
+    "test": "cd v7 && node tests/smoke.cjs && node tests/payment.cjs && node tests/pwa.cjs && node tests/routing.cjs"
   }
 }
