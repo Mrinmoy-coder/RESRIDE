@@ -1,41 +1,17 @@
-# 🚗 RESRIDE | Premium Mobility & Restroom Innovation
+# RESRIDE 5.0 — Mobility with dignity
 
-**RESRIDE** is a next-generation ride-sharing platform designed to solve the critical gap in long-distance and emergency commuting: **access to hygienic restrooms.** Built specifically for the transit hubs of West Bengal, it combines a smart dispatch engine with premium vehicle facilities.
+Research-oriented, accessible ride and restroom platform for Kolkata. Version 5 preserves the original Firebase project and adds a guest-friendly account page, Google sign-in, email/password, reset, sign-out, and UPI checkout preferences. The original code remains in Git history. The legacy wallet is deliberately not read or modified.
 
----
+## Run
+Serve the root with an HTTP server, or use `python -m http.server 8080 --directory dist` in the version snapshot. The static preview is functional without credentials; booking, vehicle movement and prices are simulated. Firebase sign-in requires enabling Google and email/password providers and adding the hosting domain to Firebase Authentication > Settings > Authorized domains. The public Firebase web config is not a merchant secret. Firebase SDK handles session credentials; payment APIs receive a fresh Firebase ID token via Authorization bearer header and validate it server-side.
 
-## 🛠️ Technical Architecture
-RESRIDE uses core Computer Science **Data Structures** to ensure a high-performance dispatch system:
+## UPI integration (test only)
+The root Vercel serverless endpoints are `/api/payment/config`, `/api/payment/order`, and `/api/payment/verify`. Add server-only environment variables `RAZORPAY_TEST_KEY_ID` (must start rzp_test_), `RAZORPAY_TEST_KEY_SECRET`, and `FIREBASE_SERVICE_ACCOUNT_JSON` (original Firebase project, securely managed). Never commit credentials. The server chooses the fixed INR 1.00 test amount, binds orders to a hashed UID, checks signature and fetches the captured payment/order before returning verification. No live keys accepted, no wallet updates, no actual bookings. Google Pay and PhonePe are preference selectors, not independent merchant integrations; available UPI methods depend on gateway checkout. The ChatGPT static preview does not host these API endpoints. Before live operation: merchant approval, security review, rate limiting, idempotency, webhook reconciliation, database order lifecycle, operational fleet, and payment compliance. Do not send real money.
 
-* **Priority Queue**: Specifically designed for the **Emergency Ride** feature. Emergency requests bypass the standard queue to ensure a 2-minute priority pickup.
-* **FIFO Queue (First-In-First-Out)**: Manages **Standard Rides** in the order they are received to ensure fairness for daily commuters.
-* **Linked Lists**: Used for dynamic vehicle state management and real-time history tracking.
-* **Distance Matrix**: A custom-mapped 2D coordinate system to calculate accurate fares and ETAs across all districts of West Bengal.
+## AI research
+A trained 25-tree browser random forest predicts ETA from five synthetic inputs. A held-out set of 280 synthetic samples reports MAE and 90th percentile absolute error; baseline is a distance-only heuristic computed on the same holdout. These results are not real-world performance claims. The deterministic multi-stage dispatch planner filters constraints, predicts ETA, ranks candidates, verifies the selected match, explains decisions and replans on request. It is an agentic workflow, not an LLM-powered autonomous fleet. Future work: fleet telemetry with consent, chronological validation, uncertainty calibration, routing API, production dispatch locks and driver tracking.
 
----
+OpenStreetMap is interactive; Google Maps directions open separately. Native Google Maps SDK needs a restricted site key. No medical emergency service.
 
-## ✨ Key Features
-
-* **Priority Emergency Dispatch**: 4x faster pickup times for passengers in physiological distress.
-* **Premium Pricing Model**: Balanced rates (₹11/km Standard | ₹19/km Emergency) to maintain hospital-grade cabin hygiene.
-* **Live Telemetry Sharing**: Built-in WhatsApp integration allowing users to share a unique trip ID and live map link with family.
-* **Free Cancellation**: A "People-First" policy with ₹0 cancellation fees to respect the unpredictable nature of transit emergencies.
-* **Eco-Points System**: Reward system for choosing EV fleets, encouraging sustainable transit.
-
----
-
-## 🗺️ Coverage Area
-RESRIDE covers major transit hubs (Airports, Railway Stations, Bus Stands, and Ferry Ghats) in:
-* Kolkata, Howrah, Siliguri, Durgapur, Malda, Murshidabad, Nadia, Purulia, Birbhum, Bankura, Midnapore.
-
----
-
-## 🚀 Getting Started
-1. Clone this repository.
-2. Open `index.html` in any modern web browser.
-3. Ensure you have an active internet connection to load FontAwesome icons.
-
----
-
-**Developed by:** Mrinmoy Maji  
-**Innovation Year:** 2025
+## Tests
+From the version snapshot run `node tests/smoke.cjs` and `node tests/payment.cjs`; payment tests use local synthetic records, not merchant network. Auth UI and JavaScript syntax checked; Firebase sign-in and merchant checkout not verified without authorized domain and credentials.

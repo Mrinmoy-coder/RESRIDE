@@ -1,0 +1,14 @@
+{
+  "name": "resride-v5",
+  "version": "5.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  },
+  "scripts": {
+    "test": "cd v5 && node tests/smoke.cjs && node tests/payment.cjs"
+  }
+}
