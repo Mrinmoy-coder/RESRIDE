@@ -1,17 +1,14 @@
-# RESRIDE 5.0 — Mobility with dignity
-
-Research-oriented, accessible ride and restroom platform for Kolkata. Version 5 preserves the original Firebase project and adds a guest-friendly account page, Google sign-in, email/password, reset, sign-out, and UPI checkout preferences. The original code remains in Git history. The legacy wallet is deliberately not read or modified.
-
-## Run
-Serve the root with an HTTP server, or use `python -m http.server 8080 --directory dist` in the version snapshot. The static preview is functional without credentials; booking, vehicle movement and prices are simulated. Firebase sign-in requires enabling Google and email/password providers and adding the hosting domain to Firebase Authentication > Settings > Authorized domains. The public Firebase web config is not a merchant secret. Firebase SDK handles session credentials; payment APIs receive a fresh Firebase ID token via Authorization bearer header and validate it server-side.
-
-## UPI integration (test only)
-The root Vercel serverless endpoints are `/api/payment/config`, `/api/payment/order`, and `/api/payment/verify`. Add server-only environment variables `RAZORPAY_TEST_KEY_ID` (must start rzp_test_), `RAZORPAY_TEST_KEY_SECRET`, and `FIREBASE_SERVICE_ACCOUNT_JSON` (original Firebase project, securely managed). Never commit credentials. The server chooses the fixed INR 1.00 test amount, binds orders to a hashed UID, checks signature and fetches the captured payment/order before returning verification. No live keys accepted, no wallet updates, no actual bookings. Google Pay and PhonePe are preference selectors, not independent merchant integrations; available UPI methods depend on gateway checkout. The ChatGPT static preview does not host these API endpoints. Before live operation: merchant approval, security review, rate limiting, idempotency, webhook reconciliation, database order lifecycle, operational fleet, and payment compliance. Do not send real money.
-
-## AI research
-A trained 25-tree browser random forest predicts ETA from five synthetic inputs. A held-out set of 280 synthetic samples reports MAE and 90th percentile absolute error; baseline is a distance-only heuristic computed on the same holdout. These results are not real-world performance claims. The deterministic multi-stage dispatch planner filters constraints, predicts ETA, ranks candidates, verifies the selected match, explains decisions and replans on request. It is an agentic workflow, not an LLM-powered autonomous fleet. Future work: fleet telemetry with consent, chronological validation, uncertainty calibration, routing API, production dispatch locks and driver tracking.
-
-OpenStreetMap is interactive; Google Maps directions open separately. Native Google Maps SDK needs a restricted site key. No medical emergency service.
-
-## Tests
-From the version snapshot run `node tests/smoke.cjs` and `node tests/payment.cjs`; payment tests use local synthetic records, not merchant network. Auth UI and JavaScript syntax checked; Firebase sign-in and merchant checkout not verified without authorized domain and credentials.
+# RESRIDE 6.0 – Signature Platinum
+A progressive web app for the restroom-ready mobility research project. Deploy the root to the existing Vercel project; no new merchant credentials or Firebase service account changes required. Existing payment APIs remain test-only. Root production configuration and original service-account secrets are not stored in Git.
+ 
+## Install
+Open https://resride.vercel.app/ over HTTPS. Use Install RESRIDE or the browser install command. iPhone/iPad: Safari Share > Add to Home Screen (Open as Web App if offered). Mac Safari: Share > Add to Dock on supported versions. The service worker uses network-first navigation and a minimal offline fallback; it does not cache API, Firebase auth or checkout data. No native app-store distribution.
+ 
+## Model and dispatch
+Browser-training: 1,600 seeded synthetic samples; 35 bootstrap random forest trees and 48 gradient-boosted residual trees blended with fixed 45/55 weights. Separate seeded 300-sample calibration and 400-sample test sets. On this deterministic synthetic generator the ensemble MAE is 1.70 min vs distance-only 9.26 min (forest 2.00, boosted 1.77); 91.5% test coverage for nominal 90% calibrated error band. Not real traffic accuracy: all training targets, traffic scenarios, vehicle status, and fares are synthetic. Approximate straight-line road proxy is not a routed distance. The deterministic local agent orchestrates planning, eligibility, ETA inference, risk-aware ranking and verification; it is not an autonomous LLM. Users must confirm recommendations.
+ 
+## Coverage
+19 approximate Kolkata/Howrah demo landmarks (not verified pickup gates), plus original Siliguri, Durgapur, Malda, Murshidabad, Nadia and Midnapore hub directory as planned coverage. Coordinates are indicative and should be field-verified before launch. No actual driver or vehicle dispatch. Google Maps opens external directions; native Google Maps requires a restricted developer key. OpenStreetMap provides interactive map.
+ 
+## Validation
+From repository root: npm test. Tests exercise deterministic model/agent, trip flow, alternate candidates, route assistant, duplicate pickup/drop, drafts, manifest and secure offline cache exclusions, and server payment verification. Does not certify production readiness, native installation on each actual device, financial transactions, or real-world model accuracy. Razorpay checkout uses test credentials only; test QR is not payable via real UPI apps.

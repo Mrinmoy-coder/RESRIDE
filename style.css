@@ -11,3 +11,21 @@ body{background:linear-gradient(135deg,#f4f8fa,#edf3f4 60%,#f5faf6)}.topbar{heig
 
 /* RESRIDE Signature Platinum branding — v5.1 asset refresh */
 .brandmark.brandmark-image{display:block;object-fit:cover;width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:#596466;box-shadow:0 3px 10px #233a3a25;border:1px solid #b1b8b7}.car-brand{position:absolute;left:90px;top:9px;width:25px;height:25px;border-radius:6px;object-fit:cover}@media(max-width:600px){.brandmark.brandmark-image{width:42px;height:42px;flex-basis:42px}}
+
+
+/* V6 signature visual system: platinum, titanium teal and champagne gold */
+:root{--signature-teal:#126363;--signature-ink:#152b31;--signature-gold:#b88a55}
+body{background:linear-gradient(145deg,#edf4f3 0%,#f8faf9 55%,#e7efee 100%);color:var(--signature-ink)}
+.topbar{border-bottom:1px solid #d9e4e1;box-shadow:0 5px 22px #153b3010}
+.brandmark-image{border-radius:13px;box-shadow:0 4px 12px #0f3d3f28}
+.welcome{background:radial-gradient(ellipse at 85% 20%,#388183 0%,transparent 48%),linear-gradient(120deg,#102e35,#174f52)!important;border:1px solid #387277;color:#fff!important;border-radius:28px;overflow:hidden;box-shadow:0 18px 45px #123d4322}
+.welcome h1,.welcome p,.welcome .kicker{color:#fff}.welcome h1 em{color:#e8c89b}.welcome p{opacity:.9}.welcome-art{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;min-height:225px;position:relative;background:none!important;overflow:visible!important}
+.signature-logo{width:clamp(132px,20vw,230px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:24%;box-shadow:0 15px 34px #041c2280}
+.install-action{background:#f3e2c9;color:#18343b;border:0;border-radius:12px;padding:12px 20px;font-weight:750;cursor:pointer;box-shadow:0 4px 12px #0b303a33}
+.booking-card,.map-card,.match-card,.content-card,.coverage-card{border:1px solid #dce7e3!important;border-radius:22px!important;box-shadow:0 9px 32px #193f3610!important}
+.primary{background:linear-gradient(115deg,#126363,#17785c)!important;box-shadow:0 4px 10px #145d5120!important}.primary:disabled{opacity:.55}
+.ride-option.selected{background:#eaf5f1;border-color:#277b6a}.hub-search,.scenario{display:grid;gap:6px;margin:12px 0}.hub-search label,.scenario label{font-weight:650;font-size:13px}.hub-search input,.scenario select{width:100%;padding:12px;border:1px solid #cddbd7;border-radius:10px;background:#fff;color:#17343c;font:inherit}.hub-search small{font-size:12px;color:#536c6b}.coverage-card{background:white;margin-top:22px;padding:22px;display:grid;gap:12px}.coverage-card h2{margin:0 0 5px;font-size:20px}.coverage-card p{margin:6px 0;color:#52646b}.coverage-card summary{cursor:pointer;font-weight:700;color:#17675f}.install-dialog{width:min(440px,calc(100vw - 32px));border:1px solid #bdd5cc;border-radius:22px;padding:24px;color:#17363a;box-shadow:0 15px 60px #0b2e3e44}.install-dialog::backdrop{background:#102b36a6}.install-dialog img{border-radius:18px}.install-dialog p{line-height:1.5}.install-dialog .primary{width:100%}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #c49a61;outline-offset:3px}
+@media(max-width:600px){.welcome{border-radius:20px;gap:12px}.welcome-art{min-height:150px;flex-direction:row;gap:16px;justify-content:flex-start}.signature-logo{width:100px}.install-action{padding:10px 13px}.coverage-card{padding:16px}.topbar nav{overflow-x:auto}.map-card{min-width:0}.navbtn{white-space:nowrap}.booking-card,.match-card{min-width:0}.install-dialog{max-height:85vh;overflow:auto}}
+
+@media(max-width:760px){.welcome-art{display:flex!important;position:relative!important;inset:auto!important;width:auto!important;transform:none!important}.welcome{height:auto!important;min-height:0!important}}

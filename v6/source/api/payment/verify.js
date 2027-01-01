@@ -1,0 +1,2 @@
+const {endpoint,gateway,signature,safeEqual,verifyRecord}=require("../../server/payment.cjs");
+module.exports=endpoint("POST",async(req,c,uid)=>{const {razorpay_order_id:order,razorpay_payment_id:payment,razorpay_signature:sig}=req.body||{};if(!/^order_[a-zA-Z0-9]+$/.test(order||"")||!/^pay_[a-zA-Z0-9]+$/.test(payment||"")||!safeEqual(sig,signature(order,payment,c.secret)))return {verified:false};const [o,p]=await Promise.all([gateway("orders/"+order,c),gateway("payments/"+payment,c)]);return {verified:verifyRecord(o,p,uid,c.secret),mode:"test"}});
