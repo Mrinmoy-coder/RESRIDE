@@ -1,5 +1,5 @@
 "use strict";
-const CACHE="resride-install-v7";
+const CACHE="resride-install-v8";
 const OFFLINE="./offline.html";
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([OFFLINE,"./resride-icon-192.png","./resride-icon-512.png"])).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("resride-install-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

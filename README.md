@@ -1,3 +1,9 @@
+# RESRIDE 8.0 — Signature Luxury Edition
+
+The current release redesigns the V7 prototype without changing its service integrations or logo. See [V8 release notes and tests](V8-README.md). The V7 documentation is retained below.
+
+---
+
 # RESRIDE 7.0 – Road intelligence
 Live: https://resride.vercel.app. Academic simulation; not an operational ride or payment service.
 
