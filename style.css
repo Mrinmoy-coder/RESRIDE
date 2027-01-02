@@ -194,3 +194,44 @@ footer{background:#f8f5ee;border-color:#d9d2c5}
   .hero-link{font-size:13px}.welcome .demo-pill{font-size:11px}
 }
 @media(max-width:360px){.welcome{padding:18px}.welcome h1{font-size:31px}.signature-logo{width:78px}.welcome-art{min-height:78px}.install-action{padding:9px 11px}}
+
+/* V9 actual navigation: app home and dedicated task screens. */
+.topbar .navbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.topbar .brand{line-height:1}
+.app-home-top,.app-page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 22px}
+.app-home-top h1,.app-page-head h1{font-family:Georgia,"Times New Roman",serif;letter-spacing:-1.7px;font-weight:400;font-size:clamp(36px,4.6vw,58px);line-height:1.08;color:var(--ink);margin:4px 0 6px}
+.app-home-top p,.app-page-head p{margin:0;color:var(--muted);font-size:15px}
+.app-home-top .kicker{color:var(--green)}.app-home-top .demo-pill{flex:none}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:20px;align-items:stretch}
+.home-hero{margin:0;min-height:265px;padding:28px;grid-template-columns:minmax(0,1.35fr) minmax(120px,.65fr);gap:14px}
+.home-hero h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(30px,3.45vw,49px);letter-spacing:-1px;line-height:1.05;margin:10px 0 14px;color:#fffaf0}
+.home-hero h2 em{color:#f2d7b0;font-weight:400}.home-hero .welcome-art{min-height:0}.home-hero .signature-logo{width:clamp(100px,13vw,190px)}
+.home-hero .install-action{font-size:13px;white-space:nowrap;padding:10px 12px}
+.home-quick{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.home-quick h2{font-size:24px;margin:0}.home-quick p{margin:0}.home-quick .sub{margin:0;font-size:12px}
+.destination-action{display:flex;align-items:center;gap:12px;min-height:62px;border:1px solid var(--edge);border-radius:13px;padding:13px 15px;background:var(--soft);color:var(--ink);font-weight:700;text-decoration:none}
+.destination-action svg{width:23px;height:23px;flex:none;color:var(--green)}.destination-action span:last-child{margin-left:auto;color:var(--green)}
+.quick-row{display:flex;gap:8px;flex-wrap:wrap}.quick-row a{flex:1;text-align:center;min-width:120px}
+.home-services{margin-top:26px}.home-services h2{font-size:23px;letter-spacing:-.5px;color:var(--ink);margin:0 0 13px}
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.service-tile{display:flex;align-items:center;gap:13px;min-height:96px;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--paper);box-shadow:var(--shadow);color:var(--ink);text-decoration:none}
+.service-tile:hover,.destination-action:hover{border-color:var(--green);background:var(--soft)}
+.service-symbol{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border-radius:13px;background:var(--soft);border:1px solid var(--line);color:var(--green)}
+.service-symbol svg{height:25px;width:25px}.service-tile b,.service-tile small{display:block}.service-tile b{font-size:15px}.service-tile small{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}.tile-arrow{margin-left:auto;color:var(--green);font-size:17px}
+.home-support{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:14px}.home-support span{margin-right:auto}
+.ride-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:720px;margin:0 0 20px;border:1px solid var(--line);border-radius:14px;padding:7px;background:var(--paper)}
+.ride-steps a{min-height:46px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px;font-weight:700}
+.ride-steps a[aria-current="step"]{background:var(--soft);color:var(--green);box-shadow:inset 0 -2px var(--gold)}
+.ride-steps span{display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--edge);border-radius:50%;font-size:12px}
+.journey-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(285px,.75fr);gap:22px;align-items:start;max-width:1160px}
+.journey-grid>.booking-card{width:100%;min-width:0}.journey-aside{display:grid;gap:16px;min-width:0}.journey-aside .coverage-card{margin:0}
+.journey-actions{display:grid;gap:9px;margin-top:18px}.journey-actions .primary{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.journey-grid .location select{min-height:46px}.journey-grid .hub-search{margin:22px 0}.journey-grid .locations{margin:12px 0}.journey-grid .location-btn{margin:0 0 6px}
+.route-summary h2{margin-bottom:17px}.summary-stops{display:grid;gap:0;margin:0 0 16px}.summary-stops>div{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.summary-stops small,.summary-stops b{display:block}.summary-stops small{color:var(--muted);font-size:12px}.summary-stops b{font-size:15px}.route-summary p{font-size:13px}
+.options-card h3{font-size:21px;margin:0 0 15px}.options-card .ride-option{padding:15px;min-height:78px}
+.map-grid{grid-template-columns:minmax(0,1.6fr) minmax(280px,.7fr);max-width:unset}.map-grid .map-wrap{height:clamp(380px,56vh,600px)}.map-grid .map-link{white-space:nowrap}
+#match .match-card{min-width:0}.match-card .driver{padding:20px 0}.match-card .trace-step{padding:12px 0}
+.mobile-nav a svg{width:22px;height:22px;display:block}.mobile-nav a span{font-size:11px;line-height:1.15}
+@media(max-width:1020px){.mobile-nav a{flex:1;min-width:0;min-height:50px;height:auto;display:grid;place-items:center;gap:2px;padding:6px 3px!important;text-decoration:none;font-size:11px}.home-grid{grid-template-columns:minmax(0,1fr) minmax(245px,.7fr)}.home-hero{padding:22px}.home-hero .welcome-art{gap:9px}.home-hero .signature-logo{width:110px}.home-hero h2{font-size:32px}.service-tile{padding:12px;gap:10px}}
+@media(max-width:760px){main{padding-top:17px}.app-home-top,.app-page-head{align-items:flex-start;margin-bottom:17px;gap:10px}.app-home-top h1,.app-page-head h1{font-size:38px;letter-spacing:-1px}.app-home-top p,.app-page-head p{font-size:13px}.app-home-top .demo-pill{font-size:9px;padding:7px 8px;margin-top:7px}.home-grid{display:grid;grid-template-columns:1fr;gap:12px}.home-hero{padding:20px;grid-template-columns:minmax(0,1fr) 100px;gap:8px;min-height:0;border-radius:19px!important}.home-hero h2{font-size:clamp(26px,6.7vw,39px);line-height:1.08;letter-spacing:-.7px}.home-hero .welcome-art{flex-direction:column;justify-content:center;gap:9px;min-height:0}.home-hero .signature-logo{width:84px}.home-hero .install-action{font-size:11px;min-height:44px;white-space:normal;line-height:1.2;padding:7px 8px}.home-hero .kicker{font-size:9px!important;letter-spacing:1.15px!important}.home-hero p:not(.kicker){font-size:13px;margin-bottom:12px}.home-hero .hero-primary{font-size:13px;padding:9px 10px}.home-quick{padding:16px;gap:10px}.home-quick h2{font-size:19px}.home-quick p{font-size:13px}.home-services{margin-top:19px}.home-services h2{font-size:20px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.service-tile{flex-direction:column;align-items:flex-start;position:relative;padding:12px;min-height:119px;gap:8px}.service-symbol{width:38px;height:38px;flex:0 0 38px;border-radius:10px}.service-symbol svg{width:22px;height:22px}.service-tile b{font-size:14px}.service-tile small{font-size:11px}.tile-arrow{position:absolute;right:12px;top:13px}.home-support span{flex-basis:100%}.journey-grid{grid-template-columns:minmax(0,1fr);gap:16px}.ride-steps{margin-bottom:15px;gap:3px;padding:5px}.ride-steps a{gap:5px;font-size:12px}.ride-steps span{width:20px;height:20px;flex:none}.map-grid .map-wrap{height:clamp(330px,50vh,470px)}.app-page-head{display:block}.journey-aside{gap:12px}.map-grid .map-header{flex-wrap:wrap}.map-grid .map-link{min-height:44px}.route-summary h2{font-size:20px}}
+@media(max-width:350px){.home-hero{grid-template-columns:minmax(0,1fr) 78px;padding:16px}.home-hero .signature-logo{width:70px}.home-hero h2{font-size:25px}.home-hero .install-action{padding:5px;font-size:10px}.app-home-top h1{font-size:33px}.app-home-top .demo-pill{max-width:94px;white-space:normal}.ride-steps a{font-size:11px}}

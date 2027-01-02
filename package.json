@@ -1,14 +1,8 @@
 {
-  "name": "resride-v7",
-  "version": "7.0.0",
+  "name": "resride-v9",
+  "version": "9.0.0",
   "private": true,
-  "engines": {
-    "node": ">=20"
-  },
-  "dependencies": {
-    "firebase-admin": "^13.0.0"
-  },
-  "scripts": {
-    "test": "cd v7 && node tests/smoke.cjs && node tests/payment.cjs && node tests/pwa.cjs && node tests/routing.cjs"
-  }
+  "engines": {"node": ">=20"},
+  "dependencies": {"firebase-admin": "^13.0.0"},
+  "scripts": {"test": "node tests/smoke.cjs && node tests/payment.cjs && node tests/pwa.cjs && node tests/routing.cjs && node tests/navigation.cjs"}
 }

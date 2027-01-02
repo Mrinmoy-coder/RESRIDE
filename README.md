@@ -1,3 +1,9 @@
+# RESRIDE 9.0 — Signature Mobility
+
+A dedicated-screen mobility PWA with bookmarkable routes, an original premium visual identity and a three-step demo ride flow. [V9 architecture and release notes](V9-README.md).
+
+---
+
 # RESRIDE 8.0 — Signature Luxury Edition
 
 The current release redesigns the V7 prototype without changing its service integrations or logo. See [V8 release notes and tests](V8-README.md). The V7 documentation is retained below.

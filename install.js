@@ -8,5 +8,5 @@
  window.addEventListener("appinstalled",installed);
  button.addEventListener("click",async()=>{if(standalone())return installed();if(promptEvent){const event=promptEvent;promptEvent=null;try{await event.prompt();const result=await event.userChoice;if(result.outcome==="accepted")installed();else button.textContent="↧ Install RESRIDE";return}catch{}}dialog.showModal()});
  document.getElementById("install-close").addEventListener("click",()=>dialog.close());
- if("serviceWorker" in navigator&&window.isSecureContext)navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{});
+ if("serviceWorker" in navigator&&window.isSecureContext)navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(()=>{});
 })();
