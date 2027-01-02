@@ -21,3 +21,9 @@ The browser regression blocks external services intentionally, so it cannot
 validate signed-in cloud writes, actual external routing or Razorpay checkout.
 
 The original V7 release and its history are retained in Git.
+
+## 8.1 — Titanium & Champagne
+The visual-only refresh adds a smoky titanium/emerald hero, brushed champagne
+buttons, pearl card surfaces, restrained engraved texture, and a warmer
+petrol-slate dark theme. The logo, app logic, data and existing services remain
+unchanged. No new dependencies or billable services are introduced.

@@ -93,3 +93,104 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:760px){main{padding:18px 4vw 30px}.welcome{display:grid;grid-template-columns:1fr;gap:16px;padding:24px;border-radius:22px;margin-bottom:18px}.welcome h1{font-size:clamp(34px,8.5vw,54px);letter-spacing:-1.2px}.welcome p:not(.kicker){font-size:14px;margin-bottom:16px}.welcome-art{flex-direction:row;min-height:100px;max-height:none;justify-content:flex-start;gap:16px}.signature-logo{width:100px}.welcome-actions{gap:7px}.hero-primary{min-height:44px;gap:12px}.hero-link{padding:8px 5px}.layout{display:flex;flex-direction:column;gap:16px}.booking-card,.right{width:100%;min-width:0}.map-wrap{height:350px}.map-header,.road-panel{padding:16px}.map-footer{padding:8px 14px}.research-grid,.career-grid,.contact-grid,.trust,.form-grid{grid-template-columns:1fr;gap:16px}.intro h1{font-size:40px}.intro{padding:8px 0 18px;margin-bottom:16px}.match-head h2{font-size:18px}.trust{margin-top:18px}.footer-links{gap:12px}footer{align-items:flex-start}.topbar .brand{font-size:21px;gap:8px}.topbar .brand small{font-size:10px}.topright{gap:5px}.profile{min-width:64px;padding:0 8px}.sync-actions .outline{flex:1}}
 @media(max-width:360px){.welcome{padding:19px}.welcome h1{font-size:32px}.booking-card,.content-card,.match-card{padding:16px}.brandmark.brandmark-image{width:38px;height:38px;flex-basis:38px}.topbar .brand{font-size:19px}.topbar .brand small{font-size:9px}.mobile-nav{padding-inline:4px}.mobile-nav button{font-size:11px}.map-link{font-size:12px}.map-header{flex-wrap:wrap}.welcome-art{gap:10px}.signature-logo{width:84px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.ride-option:hover{transform:none}}
+
+/* V8.1 — Titanium & Champagne. A restrained luxury finish, matched to the
+   original metallic monogram. All textures are CSS; logo pixels are untouched. */
+:root{
+  --bg:#f5f2ed;--paper:#fffdf9;--ink:#203438;--muted:#4b5b5c;
+  --line:#d9d5ca;--green:#155952;--dark:#17383b;--gold:#b18b5d;
+  --soft:#edf1eb;--field:#fffefb;--edge:#aeb9b2;--focus:#966329;
+  --shadow:0 1px 2px #403b2410,0 14px 34px #283a3410;
+  --metal:#e7c99b;--metal-light:#f7e6ca;--metal-dark:#a3794d;
+}
+body{
+  background:radial-gradient(ellipse at 5% 0%,#e6e9e4 0,transparent 42%),
+    radial-gradient(ellipse at 100% 36%,#e8ded0 0,transparent 36%),
+    linear-gradient(145deg,#f9f6f0 0%,#f0ede6 100%);
+}
+.topbar{
+  background:linear-gradient(180deg,#fffefa,#f8f5ee);
+  border-bottom:1px solid #d9d2c5;box-shadow:0 4px 20px #2a39350b;
+}
+.brand{letter-spacing:-1.25px}.brand-accent{color:#195a56}
+.brandmark.brandmark-image{border-color:#b8b1a0;box-shadow:0 2px 7px #293a3840}
+.navbtn.active{background:linear-gradient(180deg,#f3eee3,#ede5d6);color:#263e3c;box-shadow:inset 0 -2px #ae8351}
+.navbtn:hover{background:#eaece5;color:#24463e}
+.profile{background:linear-gradient(180deg,#faf6ed,#eee9dd);border-color:#c7bdab;color:#244541}
+.welcome{
+  min-height:335px;gap:20px;padding:clamp(32px,4.4vw,60px);
+  border-radius:25px;border:1px solid #78938c;
+  background:
+    radial-gradient(ellipse at 80% 32%,#3a5b5d 0%,#34595a 23%,transparent 57%),
+    radial-gradient(ellipse at 6% 100%,#1a4646 0%,transparent 63%),
+    linear-gradient(112deg,#172c33 0%,#203c40 48%,#315457 100%)!important;
+  box-shadow:0 1px 0 #fbedcf inset,0 20px 38px #263d3930!important;
+}
+.welcome:before{
+  inset:0;opacity:.5;mask-image:none;
+  background:linear-gradient(111deg,transparent 0 41%,#f1d7ad0d 42%,transparent 43% 61%,#ffffff0e 62%,transparent 63%),
+    repeating-linear-gradient(155deg,transparent 0 86px,#d1d7c00b 87px 88px,transparent 89px 160px);
+}
+.welcome:after{height:2px;background:linear-gradient(90deg,#846344,#e5c597 28%,#fff2d4 47%,#93734d 75%,#c0ad85)}
+.welcome .kicker{color:#f5dfbb!important;letter-spacing:2.3px!important}
+.welcome h1{font-size:clamp(43px,4.8vw,70px);letter-spacing:-2px;color:#fffaf0}
+.welcome h1 em{color:#f2d7b0}
+.welcome p:not(.kicker){color:#edf2ee}
+.welcome-art:before{
+  inset:-12% -4%;border-radius:50%;
+  background:radial-gradient(ellipse at center,#afcab92c 0%,#bed1bd13 39%,transparent 64%),
+    radial-gradient(ellipse at 50% 43%,transparent 53%,#efdbc233 53.4%,transparent 54%,transparent 62%,#efdbc21c 62.4%,transparent 63%);
+}
+.signature-logo{width:clamp(150px,19vw,250px);border-radius:24%;box-shadow:0 18px 38px #09191c85,0 0 0 1px #e3d9c777}
+.hero-primary{background:linear-gradient(115deg,#e2bd89 0%,#f6e2bd 45%,#d5aa72 100%);color:#243b39;border:1px solid #f4ddbb;box-shadow:0 1px 1px #fff9db90 inset,0 7px 20px #081c2259}
+.hero-primary:hover{background:linear-gradient(115deg,#ebcc9b,#fff0d3,#dfb881)}
+.hero-link{color:#f2d7b0}.welcome .demo-pill{color:#f3f3ed;background:#152e3270;border-color:#b9c5ba6b}
+.install-action{border-color:#dfc195;color:#fff0d7;background:#18373b88;box-shadow:0 1px 0 #f3e2c627 inset}
+.install-action:hover{background:#284d4d}
+.booking-card,.map-card,.match-card,.content-card,.coverage-card{
+  border:1px solid var(--line)!important;background:var(--paper);
+  box-shadow:var(--shadow)!important;border-radius:18px!important;
+}
+.booking-card,.match-card,.content-card,.coverage-card{
+  background:linear-gradient(151deg,#fffefa 0%,var(--paper) 52%,#faf7f0 100%);
+}
+.card-heading{padding-bottom:12px;border-bottom:1px solid var(--line)}
+.card-heading h2,.content-card h2,.map-header b,.match-head h2{font-weight:730;letter-spacing:-.65px}
+.mini-label,.role-mark,.mini-icon{background:#eee9dc;color:#5b492e;border-color:#dfd4c0}
+.ride-icon,.trust>div>span{background:linear-gradient(145deg,#e6eee5,#f4f2e8);color:#24554d;border-color:var(--line)}
+.priority-icon{background:#f1e6d3;color:#785023}.family-icon{background:#e6ebed;color:#31565d}
+.ride-option.selected{border-color:#247164;background:linear-gradient(135deg,#f2f5ec,#e5eee7)}
+.quote{background:linear-gradient(135deg,#f4f1e8,#ebefe7);border-color:#ded8c9}
+.primary{background:linear-gradient(115deg,#1a3b3c 0%,#285b55 100%)!important;border:1px solid #426963;border-bottom-color:#143e3b;box-shadow:0 1px 0 #d4e3d036 inset,0 5px 13px #2e61552b!important}
+.outline,.map-link,.google-button,.agent-open{background:var(--field);border-color:#b8c1b6;color:var(--green)}
+.outline:hover,.map-link:hover,.agent-open:hover,.google-button:hover{background:var(--soft);border-color:#537f6e}
+.intro{border-bottom:1px solid #cfc6b8}.intro h1{color:var(--ink)}
+.intro .kicker{color:#665138}.payment-notice{background:#f4ebd9;color:#65421c;border-color:#d7bd95}
+.trust>div{background:var(--paper);border-radius:14px}
+footer{background:#f8f5ee;border-color:#d9d2c5}
+[data-theme="dark"]{
+  --bg:#18282c;--paper:#21373b;--ink:#f3f1e9;--muted:#cad6cf;
+  --line:#526762;--green:#b1decf;--soft:#304a47;--field:#293f41;--edge:#82958a;
+  --shadow:0 1px 2px #071a2090,0 12px 30px #091e233d;--focus:#f4d09f;
+}
+[data-theme="dark"] body{background:radial-gradient(ellipse at 100% 0%,#3c5551,transparent 50%),linear-gradient(135deg,#17272d,#263633)}
+[data-theme="dark"] .brand-accent{color:#b1decf}
+[data-theme="dark"] .profile{background:#344943;color:#f5e1bd;border-color:var(--edge)}
+[data-theme="dark"] .navbtn.active{box-shadow:inset 0 -2px #e2bd89}
+[data-theme="dark"] .navbtn:hover{background:var(--soft);color:var(--ink)}
+[data-theme="dark"] .mini-label,[data-theme="dark"] .role-mark,[data-theme="dark"] .mini-icon{color:#f5e1bd;background:#39453f;border-color:#7a8069}
+[data-theme="dark"] .ride-icon,[data-theme="dark"] .trust>div>span{background:var(--soft);color:var(--green);border-color:var(--line)}
+[data-theme="dark"] .intro .kicker{color:#e5c79c}
+[data-theme="dark"] .intro{border-color:var(--line)}
+[data-theme="dark"] .agent-open,[data-theme="dark"] .map-link,[data-theme="dark"] .google-button{background:var(--field);border-color:var(--edge);color:var(--green)}
+[data-theme="dark"] footer{background:var(--paper);border-color:var(--line)}
+@media(max-width:760px){
+  .welcome{padding:21px;min-height:0;gap:12px;border-radius:21px}
+  .welcome h1{font-size:clamp(32px,8.3vw,50px);letter-spacing:-1.25px;margin:13px 0}
+  .welcome p:not(.kicker){margin-bottom:13px}
+  .welcome-art:before{inset:-20% 0 -15% -8%;background:radial-gradient(ellipse,#b9c7bb19,transparent 62%)}
+  .signature-logo{width:92px}.welcome-art{min-height:92px}
+  .welcome-actions{gap:6px 12px}.hero-primary{gap:10px}
+  .hero-link{font-size:13px}.welcome .demo-pill{font-size:11px}
+}
+@media(max-width:360px){.welcome{padding:18px}.welcome h1{font-size:31px}.signature-logo{width:78px}.welcome-art{min-height:78px}.install-action{padding:9px 11px}}

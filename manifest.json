@@ -4,8 +4,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f1e9",
-  "theme_color": "#143d37",
+  "background_color": "#f5f2ed",
+  "theme_color": "#17383b",
   "icons": [
     {
       "src": "resride-icon-192.png",
